@@ -1,5 +1,6 @@
 #haupt-verpacker {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   background-color: coral;
@@ -13,4 +14,13 @@
   background-color: whitesmoke;
   margin-top: 2vh;
   margin-bottom: 2vh;
+}
+
+#zurueck-knopf {
+  width: 40px;
+  height: 40px;
+}
+#weiter-knopf {
+  width: 40px;
+  height: 40px;
 }

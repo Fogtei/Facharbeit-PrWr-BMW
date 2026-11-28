@@ -9,6 +9,11 @@ header {
     background-color: #262626;
 }
 
+/*header mit .hidden = true ausblenden können*/
+header[hidden] {
+    display: none !important;
+}
+
 #kopfzeile-bmw-text {
   font-size: 3rem;
 }
