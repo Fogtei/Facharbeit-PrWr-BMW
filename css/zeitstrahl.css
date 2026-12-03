@@ -1,3 +1,4 @@
+
 body {
   display: flex;
   flex-direction: column;
@@ -9,6 +10,7 @@ body {
   height: 70vh;
   background-color: coral;
   margin-top: 5vh;
+  position: relative;
 }
 
 .zeitstrahl-objekt {
@@ -17,49 +19,172 @@ body {
   align-items: center;
   justify-content: center;
   background-color: blue;
+
+  width: fit-content;
+  min-width: 90px;
+  max-width: min(240px, calc(100vw - 180px));
+  min-height: 80px;
+  height: auto;
+
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-#der-anfang {
-  height: 10vh;
-  width: 6vw;
+#text-verpacker-1 {
   background-color: blue;
-  /*margin-left: 10vw;
-  margin-top: 5vh;*/
 }
 
-#der-2fang {
-  height: 10vh;
-  width: 6vw;
+#text-verpacker-2 {
   background-color: blue;
-  /*margin-left: 30vw;
-  margin-top: 5vh;*/
 }
+
+#text-verpacker-3 {
+  background-color: palevioletred;
+}
+
+#text-verpacker-4 {
+  background-color: mediumvioletred;
+}
+
+#text-verpacker-5 {
+  background-color: indianred;
+}
+
 
 #orientierungslinie {
   height: 2vh;
   width: 80vw;
   background-color: black;
   position: absolute;
-  margin-top: 34vh;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .zeitstrahl-objekt-verpacker {
   display: flex;
   flex-direction: column;
   position: absolute;
+  transform: translateX(-50%);
 }
 
 .objekt-verbindungslinie {
-  height: 5vh;
-  width: 1vw;
+  height: 40px;
+  width: 4px;
   background-color: black;
   align-self: center;
+  flex-shrink: 0;
 }
 
+
 #objekt-verpacker-1 {
-  margin-left: 100px;
+  left: 10%;
+  top: 0%;
 }
 
 #objekt-verpacker-2 {
-  margin-left: 200px;
+  left: 30%;
+  top: 50%;
+}
+
+#objekt-verpacker-3 {
+  left: 50%;
+  top: calc(50% - 120px);
+}
+
+#objekt-verpacker-4 {
+  left: 70%;
+  top: 50%;
+  flex-direction: column-reverse;
+}
+
+#objekt-verpacker-5 {
+  left: 90%;
+  top: calc(50% - 120px);
+}
+
+
+/* Darstellung bei kleineren Bildschirmen */
+
+@media (max-width: 750px) {
+
+  #zeitstrahl {
+    width: 100%;
+    height: 90vh;
+  }
+
+  #orientierungslinie {
+    width: 2vh;
+    height: 80vh;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 0;
+  }
+
+  .zeitstrahl-objekt {
+    max-width: 40vw;
+    min-width: 90px;
+    min-height: 80px;
+    padding: 10px;
+  }
+
+  .zeitstrahl-objekt-verpacker {
+    display: flex;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+
+  .objekt-verbindungslinie {
+    width: 30px;
+    height: 4px;
+    align-self: center;
+  }
+
+
+  /* Linke Seite */
+
+  #objekt-verpacker-1 {
+    right: 50%;
+    left: auto;
+    top: 10%;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+
+  #objekt-verpacker-3 {
+    right: 50%;
+    left: auto;
+    top: 50%;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+
+  #objekt-verpacker-5 {
+    right: 50%;
+    left: auto;
+    top: 90%;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+
+
+  /* Rechte Seite */
+
+  #objekt-verpacker-2 {
+    left: 50%;
+    top: 30%;
+    flex-direction: row;
+    transform: translateY(-50%);
+  }
+
+  #objekt-verpacker-4 {
+    left: 50%;
+    top: 70%;
+    flex-direction: row-reverse;
+    transform: translateY(-50%);
+  }
+
 }
