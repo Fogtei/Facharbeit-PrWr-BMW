@@ -1,0 +1,65 @@
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+
+#zeitstrahl {
+  width: 100%;
+  height: 70vh;
+  background-color: coral;
+  margin-top: 5vh;
+}
+
+.zeitstrahl-objekt {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background-color: blue;
+}
+
+#der-anfang {
+  height: 10vh;
+  width: 6vw;
+  background-color: blue;
+  /*margin-left: 10vw;
+  margin-top: 5vh;*/
+}
+
+#der-2fang {
+  height: 10vh;
+  width: 6vw;
+  background-color: blue;
+  /*margin-left: 30vw;
+  margin-top: 5vh;*/
+}
+
+#orientierungslinie {
+  height: 2vh;
+  width: 80vw;
+  background-color: black;
+  position: absolute;
+  margin-top: 34vh;
+}
+
+.zeitstrahl-objekt-verpacker {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+}
+
+.objekt-verbindungslinie {
+  height: 5vh;
+  width: 1vw;
+  background-color: black;
+  align-self: center;
+}
+
+#objekt-verpacker-1 {
+  margin-left: 100px;
+}
+
+#objekt-verpacker-2 {
+  margin-left: 200px;
+}
