@@ -15,3 +15,11 @@ function schliesseMenue() {
 // 4. Die Klicks verknüpfen
 menueKnopf.addEventListener("click", oeffneMenue);
 schliessKnopf.addEventListener("click", schliesseMenue);
+
+// KI Generierter Inhlat
+const items = document.querySelectorAll('.timeline-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('sichtbar'); });
+}, { threshold: 0.2 });
+items.forEach(i => observer.observe(i));
+//----------------------------------------------------------
