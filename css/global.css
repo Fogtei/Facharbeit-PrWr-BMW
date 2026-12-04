@@ -51,3 +51,30 @@ body {
   padding: 0;
   background-color: gray;
 }
+
+@media (max-width: 749px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+  }
+
+  #kopfzeile-bmw-text {
+    order: 1;
+  }
+
+  #kopfzeile-navigation {
+    order: 2;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  #kopfzeile-bmw-favicon {
+    order: 3;
+    height: 64px;
+    width: auto;
+    margin-right: 0;
+  }
+}
