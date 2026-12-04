@@ -13,6 +13,7 @@ header {
   margin: 0;
   overflow: hidden;
   max-height: 120px; /* Start-Höhe des Headers */
+  max-height: 120px;
   opacity: 1;
   transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
 }
@@ -97,6 +98,7 @@ header.versteckt {
   height: 40px;
   cursor: pointer;
 }
+
 
 #weiter-knopf {
   transform: rotate(180deg);
