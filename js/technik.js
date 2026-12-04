@@ -15,7 +15,7 @@ function zeigeKarte(index) {
       karte.style.display = "none";
     }
   });
-
+//
   
   if (kopfzeile) {
     if (index > 0) {
