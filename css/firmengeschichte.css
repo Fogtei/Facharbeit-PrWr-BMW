@@ -1,84 +1,173 @@
-* {
-    box-sizing: border-box;
-
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    padding: 0;
-
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: #222;
+    background: #f5f6f8;
 }
+
+/* ---------- Header ---------- */
 header {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    height: 18vh;
-    width: 98.5vw;
-    background-color: #262626;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 1rem 3vw;
+    background: #262626;
+    color: #fff;
 }
+header h1 { margin: 0; letter-spacing: 4px; }
+header img { width: 40px; height: 40px; }
+#kopfzeile-navigation { display: flex; gap: 1.5rem; }
+.kopfzeile-link { color: #ddd; text-decoration: none; font-weight: 500; }
+.kopfzeile-link:hover { color: #0066b1; }
 
-/* --- Grundgerüst & Layout --- */
-#haupt-verpacker {
-    position: relative;
-    overflow-x: hidden;
-    width: 100%;
-    height: 100vh;
-}
+/* ---------- Grundgerüst ---------- */
+#haupt-verpacker { position: relative; overflow-x: hidden; }
 
+/* ---------- Menü-Knopf ---------- */
 .menu-knopf {
-    font-size: 30px;
-    cursor: pointer;
-    padding: 1px 1px;
-    background-color: #eee;
-    border: 1px solid #ccc;
-    display: inline-block;
-    margin: 1px;
-}
-.menu-knopf img {
-    width: 15px;
-    height: auto;
-    display: block;
-}
-
-/* --- Die Seitennavigation (Das Menü) --- */
-.seitennavigation {
-    height: 90%;
-    width: 15%;/* Breite des Menüs */
     position: fixed;
-    z-index: 100%;
-    top: 0;
-    left: -15%; /* Startet exakt 250px außerhalb des linken Bildschirmrands */
-    background-color: #222; /* Dunkler Hintergrund */
-    color: white;
-    overflow-x: hidden;
-    transition: 0.4s; /* Die Geschwindigkeit der Animation */
-    padding-top: 5%;
-    box-shadow: 2px 0 5px rgba(0,0,0,0.5); /* Kleiner Schatten für den 3D-Effekt */
-    margin-top: 9.8%;
-}
-
-/* Wenn die Klasse "offen" per JS hinzugefügt wird, fährt es rein */
-.seitennavigation.offen {
-    left: 0; /* Setzt das Menü auf die linke Kante des Bildschirms */
-}
-
-/* --- Der Schließen-Button (x) --- */
-.schliess-knopf {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 30px;
-    color: white;
-    text-decoration: none;
+    top: 20vh;
+    left: 1.5vw;
+    z-index: 50;
+    padding: 6px 8px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
     cursor: pointer;
 }
-/* --- Listen-Styling im Menü --- */
-.seitennavigation ol {
-    padding-left: 20px;
-    color: #ddd;
-    font-weight: bold;
+.menu-knopf img { width: 22px; display: block; }
+
+/* ---------- Seitennavigation ---------- */
+.seitennavigation {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    padding: 3rem 1.5rem;
+    background: #1c1c1c;
+    color: #fff;
+    overflow-y: auto;
+    transition: left .4s ease;
+    z-index: 100;
+    box-shadow: 2px 0 12px rgba(0,0,0,.4);
 }
-#zeitstrahl {
-    justify-content:center;
+.seitennavigation.offen { left: 0; }
+.schliess-knopf {
+    position: absolute; top: 14px; right: 20px;
+    font-size: 28px; color: #fff; text-decoration: none;
+}
+.menu-titel {
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+}
+.menu-liste { list-style: none; padding: 0; margin: 0; }
+.menu-liste li { margin-bottom: .75rem; }
+.menu-liste a {
+    display: block;
+    padding: .4rem .6rem;
+    color: #ddd;
+    text-decoration: none;
+    font-size: .95rem;
+    border-radius: 4px;
+}
+.menu-liste a:hover { background: #333; color: #fff; }
+
+/* ---------- Hauptinhalt ---------- */
+#firmengeschichte-inhalt {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+}
+.intro { text-align: center; margin-bottom: 4rem; }
+.intro h2 { font-size: 2.2rem; margin-bottom: .5rem; }
+.intro p { color: #555; max-width: 650px; margin: 0 auto; line-height: 1.6; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+
+/* mittlere Linie */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, black);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 1rem 2.5rem 2.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+.timeline-item.sichtbar { opacity: 1; transform: translateY(0); }
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+
+/* Punkte */
+.timeline-dot {
+    position: absolute;
+    top: 2rem;
+    width: 18px; height: 18px;
+    background: #fff;
+    border: 4px solid black;
+    border-radius: 50%;
+    z-index: 2;
+}
+.timeline-item.left .timeline-dot { right: -9px; }
+.timeline-item.right .timeline-dot { left: -9px; }
+
+/* Karten */
+.timeline-content {
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.timeline-content:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.13);}
+.timeline-content .jahr {
+    display: inline-block;
+    background: black;
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .2rem .65rem;
+    border-radius: 20px;
+    margin-bottom: .6rem;
+    letter-spacing: 1px;
+}
+.timeline-content h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.timeline-content p { margin: 0; font-size: .92rem; line-height: 1.55; color: #555; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    #kopfzeile-navigation { gap: .75rem; font-size: .85rem; }
+
+    .timeline-line { left: 20px; }
+    .timeline-item,
+    .timeline-item.right {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 0 0 2rem 3rem;
+    }
+    .timeline-dot,
+    .timeline-item.right .timeline-dot { left: 11px; right: auto; }
+    .timeline-content,
+    .timeline-item.right .timeline-content {
+        border-left: 4px solid black;
+        border-right: none;
+    }
 }

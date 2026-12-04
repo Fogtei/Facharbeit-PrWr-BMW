@@ -1,14 +1,19 @@
 /*globales styling für die Kopfzeile*/
+/* ---------- Header ---------- */
 header {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    height: 18vh;
-    width: 98.5vw;
-    background-color: #262626;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 1rem 3vw;
+    background: #262626;
+    color: #fff;
 }
-
+header h1 { margin: 0; letter-spacing: 4px; }
+header img { width: 40px; height: 40px; }
+#kopfzeile-navigation { display: flex; gap: 1.5rem; }
+.kopfzeile-link { color: #ddd; text-decoration: none; font-weight: 500; }
+.kopfzeile-link:hover { color: #0066b1; }
 /*header mit .hidden = true ausblenden können*/
 header[hidden] {
     display: none !important;
