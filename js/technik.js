@@ -6,7 +6,7 @@ const kopfzeile = document.querySelector("header");
 let aktuellerIndex = 0;
 
 
-// Funktion: Zeigt die aktuelle Karte und blendet den Header weich ein/aus
+// Gelöst mithilfe von KI 
 function zeigeKarte(index) {
   karten.forEach((karte, i) => {
     if (i === index) {
@@ -16,12 +16,12 @@ function zeigeKarte(index) {
     }
   });
 
-  // Kopfzeile weich ein- oder ausblenden
+  
   if (kopfzeile) {
     if (index > 0) {
-      kopfzeile.classList.add("versteckt"); // Weich ausblenden & nach oben schieben
+      kopfzeile.classList.add("versteckt");
     } else {
-      kopfzeile.classList.remove("versteckt"); // Weich wieder einblenden
+      kopfzeile.classList.remove("versteckt"); 
     }
   }
 }
