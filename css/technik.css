@@ -8,19 +8,14 @@ html, body {
 }
 
 header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding: 1rem 3vw;
-    background: #262626;
-    color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  max-height: 120px;
+  opacity: 1;
+  transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
 }
-header h1 { margin: 0; letter-spacing: 4px; }
-header img { width: 40px; height: 40px; }
-#kopfzeile-navigation { display: flex; gap: 1.5rem; }
-.kopfzeile-link { color: #ddd; text-decoration: none; font-weight: 500; }
-.kopfzeile-link:hover { color: #0066b1; }
 
 
 header.versteckt {
@@ -101,8 +96,4 @@ header.versteckt {
   width: 40px;
   height: 40px;
   cursor: pointer;
-}
-
-#weiter-knopf {
-  transform: rotate(180deg);
 }
