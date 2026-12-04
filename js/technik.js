@@ -5,7 +5,8 @@ const kopfzeile = document.querySelector("header");
 
 let aktuellerIndex = 0;
 
-// 2. Funktion: Zeigt nur die aktuelle Karte und blendet ab Karte 2 die Kopfzeile aus
+
+// Funktion: Zeigt die aktuelle Karte und blendet den Header weich ein/aus
 function zeigeKarte(index) {
   karten.forEach((karte, i) => {
     if (i === index) {
@@ -15,13 +16,17 @@ function zeigeKarte(index) {
     }
   });
 
-  // Kopfzeile ausblenden, wenn man weitergeklickt hat (und bei Karte 1 wieder zeigen)
+  // Kopfzeile weich ein- oder ausblenden
   if (kopfzeile) {
-    kopfzeile.hidden = (index > 0);
+    if (index > 0) {
+      kopfzeile.classList.add("versteckt"); // Weich ausblenden & nach oben schieben
+    } else {
+      kopfzeile.classList.remove("versteckt"); // Weich wieder einblenden
+    }
   }
 }
 
-// 3. Klick auf den Pfeil nach unten (Weiter)
+
 weiterKnopf.addEventListener("click", () => {
   aktuellerIndex++;
   if (aktuellerIndex >= karten.length) {
@@ -30,7 +35,7 @@ weiterKnopf.addEventListener("click", () => {
   zeigeKarte(aktuellerIndex);
 });
 
-// 4. Klick auf den Pfeil nach oben (Zurück)
+
 zurueckKnopf.addEventListener("click", () => {
   aktuellerIndex--;
   if (aktuellerIndex < 0) {
