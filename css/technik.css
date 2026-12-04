@@ -97,3 +97,7 @@ header.versteckt {
   height: 40px;
   cursor: pointer;
 }
+
+#weiter-knopf {
+  transform: rotate(180deg);
+}
