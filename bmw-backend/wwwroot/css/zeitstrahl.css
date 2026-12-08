@@ -1,0 +1,234 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+#zeitstrahl-inhalt {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* Kopfbereich */
+.kopf-bereich {
+    margin-bottom: 1.75rem;
+}
+
+.kopf-bereich h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #222;
+    margin-bottom: 0.6rem;
+}
+
+.einleitung {
+    margin: 0;
+    max-width: 720px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #444;
+}
+
+/* Zeitstrahl: waagerecht am Desktop */
+#zeitstrahl {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    height: 68vh;
+    background: #fff;
+    border: 1px solid #e2e5ea;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+#orientierungslinie {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 90%;
+    height: 4px;
+    background: #262626;
+    transform: translateY(-50%);
+    border-radius: 2px;
+}
+
+.zeitstrahl-objekt-verpacker {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.zeitstrahl-objekt {
+    width: clamp(145px, 17vw, 210px);
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    padding: 0.6rem;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow-wrap: break-word;
+}
+
+/* Bild pro Station */
+.zeitstrahl-objekt img {
+    display: block;
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.zeitstrahl-objekt .jahr {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--blau);
+    margin-bottom: 0.2rem;
+}
+
+.zeitstrahl-objekt strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.3rem;
+}
+
+.zeitstrahl-objekt p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #444;
+}
+
+.objekt-verbindungslinie {
+    width: 4px;
+    height: 36px;
+    background: #262626;
+    flex-shrink: 0;
+}
+
+/* Positionen an der Linie */
+#objekt-verpacker-1 {
+    left: 12%;
+    bottom: 50%;
+}
+
+#objekt-verpacker-2 {
+    left: 31%;
+    top: 50%;
+}
+
+#objekt-verpacker-3 {
+    left: 50%;
+    bottom: 50%;
+}
+
+#objekt-verpacker-4 {
+    left: 69%;
+    top: 50%;
+}
+
+#objekt-verpacker-5 {
+    left: 88%;
+    bottom: 50%;
+}
+
+/* Handy: Zeitstrahl senkrecht */
+@media (max-width: 768px) {
+    #zeitstrahl-inhalt {
+        padding: 1.25rem 0.85rem 3rem;
+    }
+
+    #zeitstrahl {
+        height: auto;
+        min-height: 1250px;
+        padding: 2rem 0.5rem 3.5rem;
+    }
+
+    #orientierungslinie {
+        top: 2rem;
+        bottom: 2rem;
+        left: 50%;
+        width: 4px;
+        height: auto;
+        transform: translateX(-50%);
+    }
+
+    .zeitstrahl-objekt-verpacker {
+        transform: translateY(-50%);
+    }
+
+    .zeitstrahl-objekt {
+        width: calc(50vw - 38px);
+        max-width: 175px;
+        min-width: 0;
+        padding: 0.5rem;
+    }
+
+    .zeitstrahl-objekt img {
+        height: 64px;
+    }
+
+    .zeitstrahl-objekt .jahr {
+        font-size: 0.7rem;
+    }
+
+    .zeitstrahl-objekt strong {
+        font-size: 0.84rem;
+    }
+
+    .zeitstrahl-objekt p {
+        font-size: 0.75rem;
+        line-height: 1.35;
+    }
+
+    .objekt-verbindungslinie {
+        width: 22px;
+        height: 4px;
+    }
+
+    #objekt-verpacker-4 .objekt-verbindungslinie {
+        width: 24px;
+        height: 4px;
+    }
+
+    /* linke Seite */
+    #objekt-verpacker-1,
+    #objekt-verpacker-3,
+    #objekt-verpacker-5 {
+        left: auto;
+        right: 50%;
+        bottom: auto;
+        flex-direction: row;
+    }
+
+    /* rechte Seite */
+    #objekt-verpacker-2,
+    #objekt-verpacker-4 {
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        flex-direction: row;
+    }
+
+    #objekt-verpacker-1 { top: 10%; }
+    #objekt-verpacker-2 { top: 29%; }
+    #objekt-verpacker-3 { top: 48%; }
+    #objekt-verpacker-4 { top: 67%; }
+    #objekt-verpacker-5 { top: 86%; }
+}

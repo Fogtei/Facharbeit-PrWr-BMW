@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW – Startseite</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/hauptseite.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="kopfzeile-bmw-text">BMW</h1>
+    <img src="https://www.bmw.ch/favicon.ico" alt="BMW Logo" id="kopfzeile-bmw-favicon">
+    <nav id="kopfzeile-navigation">
+      <a href="./hauptseite.html" class="kopfzeile-link">
+        Start
+      </a>
+      <a href="./firmengeschichte.html" class="kopfzeile-link">
+        Firmengeschichte
+      </a>
+      <a href="./technik.html" class="kopfzeile-link">
+        Technik
+      </a>
+      <a href="./wirtschaft.html" class="kopfzeile-link">
+        Wirtschaft
+      </a>
+      <a href="./zeitstrahl.html" class="kopfzeile-link">
+        Zeitstrahl
+      </a>
+      <a href="./quellen.html" class="kopfzeile-link">
+        Quellen
+      </a>
+    </nav>
+  </header>
+
+  <main id="haupt-verpacker">
+    <section id="einfuehrung">
+      <p class="kategorie-marke">Bayerische Motoren Werke AG</p>
+      <h1 id="titel">Tradition, Technik und Mobilität</h1>
+      <p id="beschreibung">
+        Von den Anfängen als Flugmotorenwerk in München bis zu modernen Antrieben, digitalen Bedienkonzepten und wirtschaftlichen Kennzahlen: Entdecke die wichtigsten Stationen und Schwerpunkte rund um BMW.
+      </p>
+      <a href="./firmengeschichte.html" id="klick-mich">Firmengeschichte entdecken</a>
+    </section>
+
+    <section id="drei-d-modell" aria-label="3D-Modellansicht">
+      <model-viewer
+        id="bmw-viewer"
+        src="https://raw.githubusercontent.com/lukaizj/car-mod-saas/main/public/models/bmw-m4.glb"
+        alt="3D-Modell eines BMW M4 Fahrzeugs"
+        auto-rotate
+        auto-rotate-delay="0"
+        rotation-per-second="18deg"
+        camera-controls
+        camera-orbit="35deg 75deg auto"
+        field-of-view="35deg"
+        interaction-prompt="none"
+        shadow-intensity="0.6">
+      </model-viewer>
+    </section>
+  </main>
+
+  <section id="zeitstrahl-vorschau" aria-label="Zeitstrahl-Vorschau">
+    <div class="vorschau-kopf">
+      <div>
+        <h2>Wichtige Meilensteine im Überblick</h2>
+        <p>Ausgewählte Stationen aus dem BMW-Zeitstrahl.</p>
+      </div>
+      <a href="./zeitstrahl.html" class="vorschau-link">Vollständiger Zeitstrahl</a>
+    </div>
+    <div class="vorschau-punkte">
+      <div class="vorschau-station">
+        <span class="station-jahr">1916 / 1917</span>
+        <strong>Gründung in München</strong>
+      </div>
+      <div class="vorschau-station">
+        <span class="station-jahr">1923 / 1928</span>
+        <strong>Motorrad &amp; Automobilbau</strong>
+      </div>
+      <div class="vorschau-station">
+        <span class="station-jahr">1962 / 1972</span>
+        <strong>Neue Klasse &amp; BMW M</strong>
+      </div>
+      <div class="vorschau-station">
+        <span class="station-jahr">ab 2013</span>
+        <strong>Elektromobilität</strong>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

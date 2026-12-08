@@ -1,0 +1,86 @@
+/* Quellenliste */
+#quellen-inhalt {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.kopf-bereich {
+    margin-bottom: 1.75rem;
+}
+
+.kopf-bereich h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #222;
+    margin-bottom: 0.6rem;
+}
+
+.einleitung {
+    margin: 0;
+    max-width: 720px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #444;
+}
+
+/* Gruppe */
+.gruppe {
+    margin: 1.9rem 0 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #262626;
+}
+
+/* einzelner Balken */
+.quelle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    background: #fff;
+    border: 1px solid #e2e5ea;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.55rem;
+}
+
+.quelle-name {
+    flex: 1 1 45%;
+    font-weight: 500;
+    color: #222;
+}
+
+.quelle-meta {
+    flex: 1 1 30%;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.quelle-link {
+    color: var(--blau);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.quelle-link:hover,
+.quelle-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* Handy */
+@media (max-width: 768px) {
+    #quellen-inhalt {
+        padding: 1.25rem 0.85rem 3rem;
+    }
+
+    .quelle {
+        gap: 0.15rem;
+    }
+
+    .quelle-name,
+    .quelle-meta {
+        flex: 1 1 100%;
+    }
+}

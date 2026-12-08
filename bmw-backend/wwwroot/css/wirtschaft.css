@@ -1,0 +1,218 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+#wirtschaft-inhalt {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* Kopfbereich */
+.kopf-bereich {
+    margin-bottom: 1.75rem;
+}
+
+.kopf-bereich h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #222;
+    margin-bottom: 0.6rem;
+}
+
+.einleitung {
+    margin: 0;
+    max-width: 720px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #444;
+}
+
+/* Kurs und Kennzahlen */
+.kurs-uebersicht {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.kurs-hauptkarte,
+.kennzahl-box,
+.daten-karte {
+    background: #fff;
+    border: 1px solid #e2e5ea;
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+}
+
+.kurs-hauptkarte .label {
+    display: block;
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 0.35rem;
+}
+
+.kurs-zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.9rem;
+    margin-bottom: 0.65rem;
+}
+
+.kurs-wert {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    color: #262626;
+}
+
+.kurs-info {
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.hinweis {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+.kennzahlen-raster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.kennzahl-titel {
+    display: block;
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+}
+
+.kennzahl-wert {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Tabellen */
+.zwei-spalten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.daten-karte h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eceef2;
+    color: #262626;
+}
+
+.daten-tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.daten-tabelle tr {
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.daten-tabelle tr:last-child {
+    border-bottom: none;
+}
+
+.daten-tabelle th,
+.daten-tabelle td {
+    padding: 0.55rem 0.25rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.daten-tabelle th {
+    width: 46%;
+    font-weight: 600;
+    color: #444;
+}
+
+.daten-tabelle td {
+    color: #222;
+}
+
+.einordnung-karte p {
+    margin: 0 0 0.7rem;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: #444;
+}
+
+.einordnung-karte p:last-child {
+    margin-bottom: 0;
+}
+
+.text-link {
+    color: var(--blau);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* Handy und Tablet */
+@media (max-width: 768px) {
+    #wirtschaft-inhalt {
+        padding: 1.25rem 0.85rem 3rem;
+    }
+
+    .kurs-uebersicht,
+    .zwei-spalten {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.85rem;
+    }
+
+    .kennzahlen-raster {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .kurs-hauptkarte,
+    .kennzahl-box,
+    .daten-karte {
+        padding: 0.9rem;
+    }
+
+    .daten-tabelle {
+        font-size: 0.84rem;
+    }
+
+    .daten-tabelle th,
+    .daten-tabelle td {
+        padding: 0.45rem 0.2rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .kennzahlen-raster {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

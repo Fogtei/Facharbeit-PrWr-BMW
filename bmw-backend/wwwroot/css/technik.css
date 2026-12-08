@@ -1,0 +1,179 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+/* Kopfzeile fährt beim Durchklicken weg */
+header {
+    width: 100%;
+    max-height: 360px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.4s ease, padding 0.4s ease, margin 0.4s ease;
+}
+
+header.versteckt {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    pointer-events: none;
+}
+
+/* Kartenbereich */
+#haupt-verpacker {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    flex: 1;
+    padding: 1.25rem 1rem 2rem;
+}
+
+.inhaltskarte {
+    width: min(85vw, 1100px);
+    min-height: 360px;
+    height: min(60vh, 520px);
+    background-color: #fff;
+    border: 1px solid #e2e5ea;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    overflow: hidden;
+}
+
+.karte-inhalt {
+    width: 50%;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.karte-kategorie {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--blau);
+    margin-bottom: 0.45rem;
+    display: block;
+}
+
+.karte-inhalt h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #222;
+    margin-bottom: 0.75rem;
+}
+
+.karte-inhalt p {
+    margin: 0;
+    font-size: clamp(0.9rem, 1.15vw, 0.98rem);
+    color: #444;
+    line-height: 1.55;
+}
+
+.karte-bild {
+    width: 50%;
+    height: 100%;
+    background-color: #262626;
+    flex-shrink: 0;
+}
+
+.karte-bild img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Pfeilknöpfe */
+#zurueck-knopf,
+#weiter-knopf {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#zurueck-knopf:hover,
+#weiter-knopf:hover {
+    background: #eef1f5;
+}
+
+#weiter-knopf {
+    transform: rotate(180deg);
+}
+
+#weiter-knopf:hover {
+    transform: rotate(180deg) scale(1.05);
+}
+
+#zurueck-knopf:hover {
+    transform: scale(1.05);
+}
+
+/* Handy */
+@media (max-width: 768px) {
+    #haupt-verpacker {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 1.25rem;
+        padding: 1rem 0.85rem 2rem;
+    }
+
+    .inhaltskarte {
+        order: 1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    .karte-bild {
+        order: 1;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .karte-inhalt {
+        order: 2;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    #zurueck-knopf {
+        order: 2;
+    }
+
+    #weiter-knopf {
+        order: 3;
+    }
+}
